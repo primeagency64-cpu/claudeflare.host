@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>AI Automation Agency Landing Page</title>
+<meta name="description" content="AI Automation Agency Landing Page — built on Replit. Update this description to reflect the app." />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="AI Automation Agency Landing Page" />
+<meta property="og:description" content="AI Automation Agency Landing Page — built on Replit. Update this description to reflect the app." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AI Automation Agency Landing Page" />
+<meta name="twitter:description" content="AI Automation Agency Landing Page — built on Replit. Update this description to reflect the app." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20width%3D%22180%22%20height%3D%22180%22%20viewBox%3D%220%200%20180%20180%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2236%22%20fill%3D%22%23FF3C00%22%2F%3E%3C%2Fsvg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{ --purple:#8B5CF6; --purple-light:#A78BFA; --cyan:#06B6D4; }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; font-family:'Outfit', sans-serif;
+    background-color:#05050A; color:#fff; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:9999; opacity:.03;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size:200px 200px;
+  }
+  svg{ display:block; }
+  .gradient-text{
+    background:linear-gradient(135deg,#8B5CF6 0%,#06B6D4 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+  }
+  .glow-btn{
+    background:linear-gradient(135deg,#8B5CF6,#06B6D4);
+    box-shadow:0 0 20px rgba(139,92,246,.4),0 0 40px rgba(6,182,212,.2);
+    transition:box-shadow .3s ease, transform .2s ease; border:none; cursor:pointer;
+  }
+  .glow-btn:hover{ box-shadow:0 0 30px rgba(139,92,246,.6),0 0 60px rgba(6,182,212,.4); transform:scale(1.03); }
+  .glow-btn:active{ transform:scale(.98); }
+  .glass-card{ background:rgba(255,255,255,.03); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(139,92,246,.15); }
+  .ghost-btn{
+    border:1px solid rgba(139,92,246,.4); color:rgba(255,255,255,.85); background:transparent; cursor:pointer;
+    transition:border-color .3s ease, background .3s ease, transform .2s ease;
+  }
+  .ghost-btn:hover{ border-color:rgba(139,92,246,.8); background:rgba(139,92,246,.1); transform:scale(1.03); }
+
+  @keyframes typingBounce{ 0%,60%,100%{transform:translateY(0);} 30%{transform:translateY(-6px);} }
+  .typing-dot:nth-child(1){ animation:typingBounce 1.2s ease infinite; }
+  .typing-dot:nth-child(2){ animation:typingBounce 1.2s ease .2s infinite; }
+  .typing-dot:nth-child(3){ animation:typingBounce 1.2s ease .4s infinite; }
+
+  ::-webkit-scrollbar{ width:4px; }
+  ::-webkit-scrollbar-track{ background:#05050A; }
+  ::-webkit-scrollbar-thumb{ background:rgba(139,92,246,.4); border-radius:2px; }
+
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0;} }
+  .blink-cursor{ animation:blink 1s step-start infinite; }
+  @keyframes pulseDot{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+  .pulse-dot{ animation:pulseDot 1.6s ease infinite; }
+
+  .reveal{ opacity:0; transform:translateY(40px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  .reveal-scale{ opacity:0; transform:scale(.92); transition:opacity .7s ease, transform .7s ease; }
+  .reveal-scale.is-visible{ opacity:1; transform:scale(1); }
+  .reveal-left{ opacity:0; transform:translateX(-40px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal-left.is-visible{ opacity:1; transform:translateX(0); }
+  .reveal-right{ opacity:0; transform:translateX(40px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal-right.is-visible{ opacity:1; transform:translateX(0); }
+
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);} }
+  .load-in{ opacity:0; animation:fadeUp .7s ease forwards; }
+  @keyframes navDrop{ from{opacity:0; transform:translateY(-80px);} to{opacity:1; transform:translateY(0);} }
+  .nav-in{ animation:navDrop .6s ease forwards; }
+  @keyframes chevronBounce{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);} }
+  .chevron-bounce{ animation:chevronBounce 2s ease-in-out infinite; }
+  @keyframes phoneFloat{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  .phone-float{ animation:phoneFloat 4s ease-in-out infinite; }
+
+  .feature-line{ height:1px; width:0; transition:width .5s ease; }
+  .group:hover .feature-line{ width:100%; }
+
+  .orb{ position:absolute; border-radius:50%; filter:blur(40px); }
+  @keyframes orb1{ 0%{transform:translate(0,0);} 33%{transform:translate(60px,-40px);} 66%{transform:translate(-30px,30px);} 100%{transform:translate(0,0);} }
+  @keyframes orb2{ 0%{transform:translate(0,0);} 33%{transform:translate(-50px,60px);} 66%{transform:translate(40px,-20px);} 100%{transform:translate(0,0);} }
+  @keyframes orb3{ 0%{transform:translate(0,0);} 33%{transform:translate(80px,-60px);} 66%{transform:translate(-40px,40px);} 100%{transform:translate(0,0);} }
+  @keyframes orb4{ 0%{transform:translate(0,0);} 33%{transform:translate(-70px,50px);} 66%{transform:translate(30px,-30px);} 100%{transform:translate(0,0);} }
+  @keyframes orb5{ 0%{transform:translate(0,0);} 33%{transform:translate(40px,-30px);} 66%{transform:translate(-20px,50px);} 100%{transform:translate(0,0);} }
+  .orb1{ animation:orb1 12s ease-in-out infinite; }
+  .orb2{ animation:orb2 15s ease-in-out infinite 3s; }
+  .orb3{ animation:orb3 18s ease-in-out infinite 6s; }
+  .orb4{ animation:orb4 14s ease-in-out infinite 2s; }
+  .orb5{ animation:orb5 10s ease-in-out infinite 5s; }
+
+  .icon{ display:inline-flex; flex-shrink:0; }
+</style>
+</head>
+<body>
+
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+  <div class="orb orb1" style="top:-15%; left:-10%; width:700px; height:700px; background:radial-gradient(circle, rgba(139,92,246,0.18) 0%, transparent 70%);"></div>
+  <div class="orb orb2" style="top:-5%; right:-15%; width:600px; height:600px; background:radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%); filter:blur(50px);"></div>
+  <div class="orb orb3" style="top:30%; left:20%; width:500px; height:500px; background:radial-gradient(circle, rgba(167,139,250,0.1) 0%, transparent 70%); filter:blur(60px);"></div>
+  <div class="orb orb4" style="bottom:5%; right:5%; width:550px; height:550px; background:radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 70%); filter:blur(50px);"></div>
+  <div class="orb orb5" style="top:55%; right:30%; width:300px; height:300px; background:radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%);"></div>
+</div>
+
+<div class="relative z-10">
+
+  <!-- Navbar -->
+  <nav id="navbar" class="nav-in fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background:rgba(5,5,10,0.6); backdrop-filter:blur(12px); border-bottom:1px solid rgba(139,92,246,0.08);">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex items-center gap-2 cursor-pointer">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);">
+          <span class="icon" data-icon="bot" data-size="16" data-color="#fff"></span>
+        </div>
+        <span class="font-bold text-lg tracking-tight gradient-text" style="font-family:'Outfit',sans-serif;">PRIME AGENCY</span>
+      </button>
+
+      <div class="hidden md:flex items-center gap-8">
+        <button class="nav-scroll text-sm text-white/60 hover:text-white transition-colors duration-200 tracking-wide cursor-pointer" data-target="#features">Features</button>
+        <button class="nav-scroll text-sm text-white/60 hover:text-white transition-colors duration-200 tracking-wide cursor-pointer" data-target="#how-it-works">How It Works</button>
+        <button class="nav-scroll text-sm text-white/60 hover:text-white transition-colors duration-200 tracking-wide cursor-pointer" data-target="#pricing">Pricing</button>
+        <button class="nav-scroll text-sm text-white/60 hover:text-white transition-colors duration-200 tracking-wide cursor-pointer" data-target="#faq">FAQ</button>
+      </div>
+
+      <div class="hidden md:flex items-center gap-3">
+        <button class="nav-scroll glow-btn px-5 py-2 rounded-full text-sm font-semibold text-white cursor-pointer" data-target="#pricing">Get Lifetime Access</button>
+      </div>
+
+      <button id="mobile-toggle" class="md:hidden text-white/70 hover:text-white">
+        <span class="icon" data-icon="menu" data-size="22" data-color="currentColor"></span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-6 pt-2 flex-col gap-4" style="background:rgba(5,5,10,0.98);">
+      <button class="nav-scroll text-left text-white/70 hover:text-white transition-colors py-1 cursor-pointer block w-full" data-target="#features">Features</button>
+      <button class="nav-scroll text-left text-white/70 hover:text-white transition-colors py-1 cursor-pointer block w-full" data-target="#how-it-works">How It Works</button>
+      <button class="nav-scroll text-left text-white/70 hover:text-white transition-colors py-1 cursor-pointer block w-full" data-target="#pricing">Pricing</button>
+      <button class="nav-scroll text-left text-white/70 hover:text-white transition-colors py-1 cursor-pointer block w-full" data-target="#faq">FAQ</button>
+      <button class="nav-scroll glow-btn py-3 rounded-full text-sm font-semibold text-white mt-2 cursor-pointer w-full" data-target="#pricing">Get Lifetime Access — $555</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero" class="relative min-h-[100dvh] flex items-center pt-24 pb-16 px-6">
+    <div class="max-w-7xl mx-auto w-full">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="flex flex-col gap-8">
+          <div class="load-in" style="animation-delay:.2s;">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase" style="background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.3); color:#A78BFA;">
+              <span class="w-1.5 h-1.5 rounded-full pulse-dot" style="background:#06B6D4;"></span>
+              AI-Powered Sales Automation
+            </span>
+          </div>
+
+          <div class="load-in" style="animation-delay:.35s;">
+            <h1 class="text-4xl sm:text-5xl lg:text-[4.2rem] font-black leading-[1.08] tracking-tight" style="font-family:'Outfit',sans-serif;">
+              Your <span class="gradient-text">AI Sales Agent</span><br/>
+              That Never Sleeps —<br/>
+              <span style="color:rgba(255,255,255,0.85);">Replies, Convinces</span><br/>
+              <span style="color:rgba(255,255,255,0.6);">&amp; Closes Deals</span> <span class="gradient-text">24/7</span>
+            </h1>
+          </div>
+
+          <p class="load-in text-lg leading-relaxed max-w-xl" style="color:rgba(255,255,255,0.55); animation-delay:.5s;">
+            Deploy a human-like AI across Messenger, WhatsApp &amp; Instagram. It types like a human, sounds like a human, and sells like your best rep — 24 hours a day.
+          </p>
+
+          <div class="load-in flex flex-wrap gap-4 items-center" style="animation-delay:.65s;">
+            <button class="nav-scroll glow-btn px-7 py-4 rounded-full text-base font-bold text-white cursor-pointer" data-target="#pricing">Get Lifetime Access — $555</button>
+            <button class="nav-scroll ghost-btn flex items-center gap-2 px-6 py-4 rounded-full text-base font-semibold cursor-pointer" data-target="#demo">
+              <div class="w-7 h-7 rounded-full flex items-center justify-center" style="background:rgba(139,92,246,0.2);">
+                <span class="icon" data-icon="play" data-size="12" data-color="currentColor" data-filled="1" style="margin-left:2px;"></span>
+              </div>
+              Watch It In Action
+            </button>
+          </div>
+
+          <div class="load-in flex flex-wrap items-center gap-6 pt-2" style="animation-delay:.8s;">
+            <div class="flex items-center gap-2">
+              <span class="text-sm" style="color:rgba(255,255,255,0.4);">Trusted by businesses worldwide</span>
+            </div>
+            <div class="h-4 w-px" style="background:rgba(255,255,255,0.1);"></div>
+            <div class="flex items-center gap-2">
+              <span id="hero-counter" class="text-2xl font-black gradient-text" style="font-family:'Space Mono',monospace;">0+</span>
+              <span class="text-sm" style="color:rgba(255,255,255,0.4);">conversations automated daily</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="load-in flex justify-center lg:justify-end" style="animation-delay:.4s;">
+          <div class="chat-demo" data-instance="hero"></div>
+        </div>
+      </div>
+
+      <div class="load-in flex justify-center mt-16" style="animation-delay:1.5s;">
+        <div class="chevron-bounce">
+          <span class="icon" data-icon="chevron-down" data-size="24" data-color="rgba(139,92,246,0.5)"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Section -->
+  <section id="problems" class="relative py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="text-sm font-semibold tracking-[0.2em] uppercase mb-4" style="color:#8B5CF6;">The Problem</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight" style="font-family:'Outfit',sans-serif;">
+          Every second without AI is <span class="gradient-text">money left on the table</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal glass-card rounded-2xl p-8 flex flex-col gap-5 group transition-all duration-300 hover:scale-[1.02]" style="transition-delay:0ms; box-shadow:0 0 40px rgba(248,113,113,0.15); border-color:rgba(248,113,113,0.2);">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:rgba(248,113,113,0.15); border:1px solid rgba(248,113,113,0.2);">
+            <span class="icon" data-icon="message-circle-x" data-size="22" data-color="#F87171"></span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-3" style="color:rgba(255,255,255,0.9);">Missed messages = lost sales</h3>
+            <p class="text-sm leading-relaxed" style="color:rgba(255,255,255,0.45);">Every unanswered DM is a deal you didn't close. While you sleep, your competitor's AI is converting your leads.</p>
+          </div>
+        </div>
+        <div class="reveal glass-card rounded-2xl p-8 flex flex-col gap-5 group transition-all duration-300 hover:scale-[1.02]" style="transition-delay:120ms; box-shadow:0 0 40px rgba(251,191,36,0.15); border-color:rgba(251,191,36,0.2);">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:rgba(251,191,36,0.15); border:1px solid rgba(251,191,36,0.2);">
+            <span class="icon" data-icon="clock" data-size="22" data-color="#FBBF24"></span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-3" style="color:rgba(255,255,255,0.9);">Slow replies kill deals</h3>
+            <p class="text-sm leading-relaxed" style="color:rgba(255,255,255,0.45);">Customers decide in minutes. Slow replies hand them straight to your competitor — who replied in 3 seconds.</p>
+          </div>
+        </div>
+        <div class="reveal glass-card rounded-2xl p-8 flex flex-col gap-5 group transition-all duration-300 hover:scale-[1.02]" style="transition-delay:240ms; box-shadow:0 0 40px rgba(110,231,183,0.15); border-color:rgba(110,231,183,0.2);">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:rgba(110,231,183,0.15); border:1px solid rgba(110,231,183,0.2);">
+            <span class="icon" data-icon="dollar-sign" data-size="22" data-color="#6EE7B7"></span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-3" style="color:rgba(255,255,255,0.9);">24/7 support costs a fortune</h3>
+            <p class="text-sm leading-relaxed" style="color:rgba(255,255,255,0.45);">Hiring people to cover nights and weekends destroys your margins. There's a better way — and it's one payment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution / Demo Section -->
+  <section id="demo" class="relative py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="text-sm font-semibold tracking-[0.2em] uppercase mb-4" style="color:#06B6D4;">Live Demo</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight" style="font-family:'Outfit',sans-serif;">
+          See Your <span class="gradient-text">AI Agent in Action</span>
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal-left flex justify-center">
+          <div class="chat-demo" data-instance="solution"></div>
+        </div>
+
+        <div class="flex flex-col gap-5">
+          <div class="reveal-right flex items-start gap-4" style="transition-delay:0ms;">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mt-0.5" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);">
+              <span class="icon" data-icon="check" data-size="13" data-color="#fff" data-stroke-width="3"></span>
+            </div>
+            <div><span class="font-bold text-base" style="color:rgba(255,255,255,0.9);">24/7 Always-On</span><span class="text-sm" style="color:rgba(255,255,255,0.45);"> — Never misses a message, day or night — not even on holidays.</span></div>
+          </div>
+          <div class="reveal-right flex items-start gap-4" style="transition-delay:100ms;">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mt-0.5" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);">
+              <span class="icon" data-icon="check" data-size="13" data-color="#fff" data-stroke-width="3"></span>
+            </div>
+            <div><span class="font-bold text-base" style="color:rgba(255,255,255,0.9);">Human-Like Typing</span><span class="text-sm" style="color:rgba(255,255,255,0.45);"> — Real typing indicator, real delays, real tone. Nobody can tell it's AI.</span></div>
+          </div>
+          <div class="reveal-right flex items-start gap-4" style="transition-delay:200ms;">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mt-0.5" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);">
+              <span class="icon" data-icon="check" data-size="13" data-color="#fff" data-stroke-width="3"></span>
+            </div>
+            <div><span class="font-bold text-base" style="color:rgba(255,255,255,0.9);">Expert Deal Closer</span><span class="text-sm" style="color:rgba(255,255,255,0.45);"> — AI scripted to convert inquiries into paying customers, every single time.</span></div>
+          </div>
+          <div class="reveal-right flex items-start gap-4" style="transition-delay:300ms;">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mt-0.5" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);">
+              <span class="icon" data-icon="check" data-size="13" data-color="#fff" data-stroke-width="3"></span>
+            </div>
+            <div><span class="font-bold text-base" style="color:rgba(255,255,255,0.9);">Multi-Platform</span><span class="text-sm" style="color:rgba(255,255,255,0.45);"> — Messenger, WhatsApp, and Instagram covered from a single AI agent.</span></div>
+          </div>
+          <div class="reveal-right flex items-start gap-4" style="transition-delay:400ms;">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mt-0.5" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);">
+              <span class="icon" data-icon="check" data-size="13" data-color="#fff" data-stroke-width="3"></span>
+            </div>
+            <div><span class="font-bold text-base" style="color:rgba(255,255,255,0.9);">Advanced Conversation AI</span><span class="text-sm" style="color:rgba(255,255,255,0.45);"> — Handles complex questions, objections, and follow-ups with context memory.</span></div>
+          </div>
+          <div class="reveal-right flex items-start gap-4" style="transition-delay:500ms;">
+            <div class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mt-0.5" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);">
+              <span class="icon" data-icon="check" data-size="13" data-color="#fff" data-stroke-width="3"></span>
+            </div>
+            <div><span class="font-bold text-base" style="color:rgba(255,255,255,0.9);">Continuously Updated</span><span class="text-sm" style="color:rgba(255,255,255,0.45);"> — We improve your AI agent over time, for free. Forever.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section id="features" class="relative py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="text-sm font-semibold tracking-[0.2em] uppercase mb-4" style="color:#8B5CF6;">What You Get</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight" style="font-family:'Outfit',sans-serif;">
+          Everything your <span class="gradient-text">AI agent needs</span><br/>to close deals on autopilot
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="features-grid"></div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="relative py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="text-sm font-semibold tracking-[0.2em] uppercase mb-4" style="color:#06B6D4;">Getting Started</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight" style="font-family:'Outfit',sans-serif;">
+          Live in <span class="gradient-text">3 simple steps</span>
+        </h2>
+        <p class="mt-4 text-base max-w-xl mx-auto" style="color:rgba(255,255,255,0.45);">From zero to a fully automated AI sales agent in under 48 hours.</p>
+      </div>
+
+      <div class="relative">
+        <div class="hidden lg:block absolute top-20 left-[16.67%] right-[16.67%] h-px pointer-events-none" style="background:linear-gradient(90deg,#8B5CF6,#A78BFA,#06B6D4); opacity:.3;"></div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="reveal flex flex-col items-center text-center gap-5" style="transition-delay:0ms;">
+            <div class="relative">
+              <div class="w-16 h-16 rounded-2xl flex items-center justify-center" style="background:rgba(139,92,246,0.2); border:1px solid rgba(139,92,246,0.25); box-shadow:0 0 30px rgba(139,92,246,0.2);">
+                <span class="icon" data-icon="settings" data-size="26" data-color="#8B5CF6"></span>
+              </div>
+              <div class="absolute -top-3 -right-3 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4); font-family:'Space Mono',monospace; color:#fff;">01</div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-3" style="color:rgba(255,255,255,0.9); font-family:'Outfit',sans-serif;">We Build Your AI Agent</h3>
+              <p class="text-sm leading-relaxed max-w-xs mx-auto" style="color:rgba(255,255,255,0.45);">Our team sets up a custom AI trained on your business, products, and tone. No technical knowledge needed on your end.</p>
+            </div>
+          </div>
+          <div class="reveal flex flex-col items-center text-center gap-5" style="transition-delay:150ms;">
+            <div class="relative">
+              <div class="w-16 h-16 rounded-2xl flex items-center justify-center" style="background:rgba(167,139,250,0.2); border:1px solid rgba(167,139,250,0.25); box-shadow:0 0 30px rgba(167,139,250,0.2);">
+                <span class="icon" data-icon="link-2" data-size="26" data-color="#A78BFA"></span>
+              </div>
+              <div class="absolute -top-3 -right-3 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4); font-family:'Space Mono',monospace; color:#fff;">02</div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-3" style="color:rgba(255,255,255,0.9); font-family:'Outfit',sans-serif;">Connect Your Platforms</h3>
+              <p class="text-sm leading-relaxed max-w-xs mx-auto" style="color:rgba(255,255,255,0.45);">We link your Messenger, WhatsApp &amp; Instagram accounts in minutes. Seamless setup, zero headaches.</p>
+            </div>
+          </div>
+          <div class="reveal flex flex-col items-center text-center gap-5" style="transition-delay:300ms;">
+            <div class="relative">
+              <div class="w-16 h-16 rounded-2xl flex items-center justify-center" style="background:rgba(6,182,212,0.2); border:1px solid rgba(6,182,212,0.25); box-shadow:0 0 30px rgba(6,182,212,0.2);">
+                <span class="icon" data-icon="rocket" data-size="26" data-color="#06B6D4"></span>
+              </div>
+              <div class="absolute -top-3 -right-3 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4); font-family:'Space Mono',monospace; color:#fff;">03</div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-3" style="color:rgba(255,255,255,0.9); font-family:'Outfit',sans-serif;">AI Replies &amp; Closes 24/7</h3>
+              <p class="text-sm leading-relaxed max-w-xs mx-auto" style="color:rgba(255,255,255,0.45);">Your agent goes live and starts converting leads automatically — day and night, while you focus on your business.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section id="results" class="relative py-28 px-6">
+    <div class="absolute inset-0" style="background:linear-gradient(180deg, transparent 0%, rgba(139,92,246,0.05) 50%, transparent 100%);"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="reveal text-center mb-16">
+        <p class="text-sm font-semibold tracking-[0.2em] uppercase mb-4" style="color:#8B5CF6;">The Numbers</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight" style="font-family:'Outfit',sans-serif;">
+          Results that speak for <span class="gradient-text">themselves</span>
+        </h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="stats-grid"></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="relative py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="text-sm font-semibold tracking-[0.2em] uppercase mb-4" style="color:#06B6D4;">Real Results</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight" style="font-family:'Outfit',sans-serif;">
+          What our clients <span class="gradient-text">actually say</span>
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6" id="testimonials-grid"></div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="relative py-28 px-6">
+    <div class="max-w-2xl mx-auto">
+      <div class="reveal text-center mb-12">
+        <p class="text-sm font-semibold tracking-[0.2em] uppercase mb-4" style="color:#8B5CF6;">Pricing</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight" style="font-family:'Outfit',sans-serif;">
+          One price. <span class="gradient-text">Lifetime access.</span>
+        </h2>
+      </div>
+
+      <div class="reveal-scale relative">
+        <div class="rounded-3xl p-px" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4,#8B5CF6); box-shadow:0 0 60px rgba(139,92,246,0.3), 0 0 100px rgba(6,182,212,0.15);">
+          <div class="rounded-3xl p-8 sm:p-12 flex flex-col gap-8" style="background:linear-gradient(180deg, rgba(15,10,30,0.98) 0%, rgba(5,5,10,0.98) 100%);">
+            <div class="flex justify-center">
+              <span class="px-5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4); color:#fff; box-shadow:0 0 20px rgba(139,92,246,0.5);">Lifetime Deal</span>
+            </div>
+
+            <div class="text-center">
+              <div class="text-base mb-2" style="color:rgba(255,255,255,0.4);">Competitors charge <span class="line-through font-semibold" style="color:rgba(248,113,113,0.8);">$97/month</span></div>
+              <div class="text-6xl sm:text-7xl font-black gradient-text" style="font-family:'Outfit',sans-serif; line-height:1;">$555</div>
+              <div class="text-lg font-semibold mt-2" style="color:rgba(255,255,255,0.6);">One-Time Payment — Lifetime Access</div>
+            </div>
+
+            <div class="h-px" style="background:linear-gradient(90deg, transparent, rgba(139,92,246,0.4), transparent);"></div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="flex items-center gap-3"><div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);"><span class="icon" data-icon="check" data-size="10" data-color="#fff" data-stroke-width="3"></span></div><span class="text-sm" style="color:rgba(255,255,255,0.75);">Messenger Automation</span></div>
+              <div class="flex items-center gap-3"><div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);"><span class="icon" data-icon="check" data-size="10" data-color="#fff" data-stroke-width="3"></span></div><span class="text-sm" style="color:rgba(255,255,255,0.75);">WhatsApp Automation</span></div>
+              <div class="flex items-center gap-3"><div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);"><span class="icon" data-icon="check" data-size="10" data-color="#fff" data-stroke-width="3"></span></div><span class="text-sm" style="color:rgba(255,255,255,0.75);">Instagram DM Automation</span></div>
+              <div class="flex items-center gap-3"><div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);"><span class="icon" data-icon="check" data-size="10" data-color="#fff" data-stroke-width="3"></span></div><span class="text-sm" style="color:rgba(255,255,255,0.75);">24/7 AI Sales Agent</span></div>
+              <div class="flex items-center gap-3"><div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);"><span class="icon" data-icon="check" data-size="10" data-color="#fff" data-stroke-width="3"></span></div><span class="text-sm" style="color:rgba(255,255,255,0.75);">Human-Like Typing &amp; Tone</span></div>
+              <div class="flex items-center gap-3"><div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);"><span class="icon" data-icon="check" data-size="10" data-color="#fff" data-stroke-width="3"></span></div><span class="text-sm" style="color:rgba(255,255,255,0.75);">Expert Deal-Closing Scripts</span></div>
+              <div class="flex items-center gap-3"><div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);"><span class="icon" data-icon="check" data-size="10" data-color="#fff" data-stroke-width="3"></span></div><span class="text-sm" style="color:rgba(255,255,255,0.75);">Free Future Updates — Forever</span></div>
+              <div class="flex items-center gap-3"><div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);"><span class="icon" data-icon="check" data-size="10" data-color="#fff" data-stroke-width="3"></span></div><span class="text-sm" style="color:rgba(255,255,255,0.75);">No Monthly Fee. Ever.</span></div>
+            </div>
+
+            <div class="h-px" style="background:linear-gradient(90deg, transparent, rgba(139,92,246,0.4), transparent);"></div>
+
+            <div class="flex flex-col items-center gap-4">
+              <button id="pricing-cta" class="glow-btn w-full py-5 rounded-2xl text-lg font-bold text-white cursor-pointer text-center">Claim Lifetime Access Now — $555</button>
+              <p class="text-sm text-center" style="color:rgba(251,191,36,0.9);">⚡ Only 12 spots remaining at this price — price increases to $997 soon</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="relative py-24 px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="reveal text-center mb-14">
+        <p class="text-sm font-semibold tracking-[0.2em] uppercase mb-4" style="color:#06B6D4;">FAQ</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight" style="font-family:'Outfit',sans-serif;">
+          Everything you want <span class="gradient-text">to know</span>
+        </h2>
+      </div>
+      <div class="reveal flex flex-col gap-3" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section id="final-cta" class="relative py-32 px-6 overflow-hidden">
+    <div class="absolute inset-0" style="background:linear-gradient(135deg, rgba(139,92,246,0.15) 0%, rgba(6,182,212,0.1) 50%, rgba(139,92,246,0.12) 100%);"></div>
+    <div class="absolute top-0 left-0 right-0 h-px" style="background:linear-gradient(90deg, transparent, #8B5CF6, #06B6D4, transparent);"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-px" style="background:linear-gradient(90deg, transparent, #8B5CF6, #06B6D4, transparent);"></div>
+
+    <div class="max-w-3xl mx-auto text-center relative z-10">
+      <div class="reveal flex flex-col items-center gap-8">
+        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight" style="font-family:'Outfit',sans-serif;">
+          Stop Losing Sales to <span class="gradient-text">Slow Replies</span>
+        </h2>
+        <p class="text-lg leading-relaxed max-w-xl" style="color:rgba(255,255,255,0.55);">
+          Every minute without AI is a message missed, a deal lost, a competitor winning. The fix is one payment away.
+        </p>
+        <button class="nav-scroll glow-btn px-10 py-5 rounded-2xl text-xl font-bold text-white cursor-pointer" data-target="#pricing">Get Lifetime Access — $555</button>
+        <div class="flex flex-wrap justify-center gap-6 text-sm" style="color:rgba(255,255,255,0.45);">
+          <span class="flex items-center gap-1.5"><span style="color:#34D399;">✓</span> One-time payment</span>
+          <span class="flex items-center gap-1.5"><span style="color:#34D399;">✓</span> No monthly fees</span>
+          <span class="flex items-center gap-1.5"><span style="color:#34D399;">✓</span> Setup included</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative py-16 px-6" style="border-top:1px solid rgba(139,92,246,0.12); background:rgba(5,5,10,0.98);">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div class="flex flex-col gap-4 lg:col-span-2">
+          <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex items-center gap-2 cursor-pointer w-fit">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4);">
+              <span class="icon" data-icon="bot" data-size="16" data-color="#fff"></span>
+            </div>
+            <span class="font-bold text-lg gradient-text" style="font-family:'Outfit',sans-serif;">NexaBot AI</span>
+          </button>
+          <p class="text-sm leading-relaxed max-w-xs" style="color:rgba(255,255,255,0.35);">The AI sales agent that closes deals while you sleep. Deploy once, sell forever.</p>
+          <div class="flex gap-4 mt-2">
+            <a href="#" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.5);" aria-label="X / Twitter">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-7.2L4.4 22H1.3l8.2-9.3L1 2h7.2l5 6.6L18.9 2Zm-1.2 18h1.7L7.4 4h-1.8l12.1 16Z"/></svg>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.5);" aria-label="Instagram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.76 1.15.5.5.9 1.1 1.15 1.76.25.64.42 1.37.47 2.43.05 1.06.06 1.42.06 4.13s-.01 3.07-.06 4.13c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.76 4.9 4.9 0 0 1-1.76 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.42.06-4.12.06s-3.07-.01-4.13-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.76-1.15 4.9 4.9 0 0 1-1.15-1.76c-.25-.64-.42-1.37-.47-2.43C2.01 15.07 2 14.7 2 12s.01-3.07.06-4.13c.05-1.06.22-1.79.47-2.43a4.9 4.9 0 0 1 1.15-1.76A4.9 4.9 0 0 1 5.44 2.53c.64-.25 1.37-.42 2.43-.47C8.93 2.01 9.3 2 12 2Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.2-8.4a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z"/></svg>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.5);" aria-label="Linktree">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 6 9h3.6L4 15.5h5.2V22h5.6v-6.5H20L14.4 9H18L12 2Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold tracking-[0.15em] uppercase mb-4" style="color:rgba(255,255,255,0.4);">Product</h4>
+          <ul class="flex flex-col gap-3">
+            <li><button class="nav-scroll text-sm transition-colors cursor-pointer footer-link" data-target="#features" style="color:rgba(255,255,255,0.45);">Features</button></li>
+            <li><button class="nav-scroll text-sm transition-colors cursor-pointer footer-link" data-target="#how-it-works" style="color:rgba(255,255,255,0.45);">How It Works</button></li>
+            <li><button class="nav-scroll text-sm transition-colors cursor-pointer footer-link" data-target="#pricing" style="color:rgba(255,255,255,0.45);">Pricing</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold tracking-[0.15em] uppercase mb-4" style="color:rgba(255,255,255,0.4);">Support</h4>
+          <ul class="flex flex-col gap-3">
+            <li><button class="nav-scroll text-sm transition-colors cursor-pointer footer-link" data-target="#faq" style="color:rgba(255,255,255,0.45);">FAQ</button></li>
+            <li><button class="nav-scroll text-sm transition-colors cursor-pointer footer-link" data-target="#final-cta" style="color:rgba(255,255,255,0.45);">Contact</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="border-top:1px solid rgba(255,255,255,0.06); color:rgba(255,255,255,0.25);">
+        <span>© 2025 NexaBot AI. All rights reserved.</span>
+        <span class="text-center">All copy is placeholder — edit to match your business.</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+/* ---------- Inline icon system (fully self-contained, no external CDN) ---------- */
+const ICON_PATHS = {
+  'bot': '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
+  'menu': '<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>',
+  'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+  'play': '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',
+  'message-circle-x': '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+  'clock': '<path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/>',
+  'dollar-sign': '<line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+  'check': '<path d="M20 6 9 17l-5-5"/>',
+  'zap': '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+  'message-square': '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/>',
+  'trending-up': '<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
+  'globe': '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+  'brain': '<path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/>',
+  'refresh-cw': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  'settings': '<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>',
+  'link-2': '<path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/>',
+  'rocket': '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+  'star': '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>'
+};
+const FILLED_ICONS = new Set(['play', 'star']);
+
+function iconSVG(name, opts){
+  opts = opts || {};
+  const size = opts.size || 20;
+  const color = opts.color || 'currentColor';
+  const strokeWidth = opts.strokeWidth || 2;
+  const cls = opts.cls || '';
+  const extraStyle = opts.style || '';
+  const fill = (FILLED_ICONS.has(name) || opts.filled) ? color : 'none';
+  const body = ICON_PATHS[name] || '';
+  return `<svg${cls ? ` class="${cls}"` : ''} xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:block;${extraStyle}">${body}</svg>`;
+}
+
+/* Render every static [data-icon] placeholder in the markup */
+function renderStaticIcons(root){
+  (root || document).querySelectorAll('[data-icon]').forEach(el => {
+    const name = el.getAttribute('data-icon');
+    const size = parseInt(el.getAttribute('data-size') || '20', 10);
+    const color = el.getAttribute('data-color') || 'currentColor';
+    const strokeWidth = parseInt(el.getAttribute('data-stroke-width') || '2', 10);
+    const filled = el.getAttribute('data-filled') === '1';
+    const extraStyle = el.getAttribute('style') || '';
+    el.innerHTML = iconSVG(name, {size, color, strokeWidth, filled, style: extraStyle});
+    el.removeAttribute('style'); // style already baked into the svg
+  });
+}
+renderStaticIcons(document);
+
+/* ---------- Data ---------- */
+const FEATURES = [
+  {icon:'zap', title:'24/7 Instant Reply', desc:'Responds to every DM in under 3 seconds, always. No delays, no excuses, no days off.', color:'#FBBF24', glow:'rgba(251,191,36,0.15)'},
+  {icon:'message-square', title:'Human-Like Typing', desc:"Typing indicators and natural delays fool even the savviest customer. They'll think it's a real person.", color:'#A78BFA', glow:'rgba(167,139,250,0.15)'},
+  {icon:'trending-up', title:'Expert Deal Closer', desc:'Trained AI scripts that turn inquiries into paid orders. Built to persuade, handle objections, and close.', color:'#6EE7B7', glow:'rgba(110,231,183,0.15)'},
+  {icon:'globe', title:'Multi-Platform', desc:'One agent, three platforms: Messenger, WhatsApp, and Instagram — all covered from day one.', color:'#38BDF8', glow:'rgba(56,189,248,0.15)'},
+  {icon:'brain', title:'Advanced AI Conversations', desc:'Objection handling, follow-ups, and context memory in each session. It learns your customers.', color:'#FB7185', glow:'rgba(251,113,133,0.15)'},
+  {icon:'refresh-cw', title:'Lifetime Free Updates', desc:'We continuously improve your AI. You never pay again. Ever. The price today is the price forever.', color:'#34D399', glow:'rgba(52,211,153,0.15)'}
+];
+
+const STATS = [
+  {value:3, suffix:' sec', prefix:'< ', label:'Average Reply Time', sub:'Faster than any human agent', color:'#06B6D4'},
+  {value:80, suffix:'%', prefix:'', label:'Conversations Handled Automatically', sub:'Without human intervention', color:'#8B5CF6'},
+  {value:40, suffix:' hrs', prefix:'', label:'Saved Per Week Per Business', sub:'On average across all clients', color:'#A78BFA'},
+  {value:97, suffix:'%', prefix:'', label:'Client Satisfaction Rate', sub:'Based on client surveys', color:'#34D399'}
+];
+
+const TESTIMONIALS = [
+  {quote:"Our response time went from hours to seconds. We closed 3 deals in the first week alone. I wish I'd done this months earlier.", name:'James R.', biz:'E-commerce Store', initials:'JR', color:'#8B5CF6'},
+  {quote:"I was skeptical but the AI literally talks better than my old support team. It handles objections, it follows up — it's genuinely insane.", name:'Maria T.', biz:'Coaching Business', initials:'MT', color:'#06B6D4'},
+  {quote:'Best $555 I ever spent. The ROI in month one was over 10x. It paid for itself in the first two days.', name:'Alex K.', biz:'Digital Agency', initials:'AK', color:'#34D399'}
+];
+
+const FAQS = [
+  {q:'Is this really a one-time payment with no recurring fees?', a:'Yes, absolutely. You pay $555 once and have lifetime access forever. No monthly subscription, no annual renewal, no hidden fees. The price you pay today is the only price you will ever pay.'},
+  {q:'Does it work on WhatsApp AND Instagram at the same time?', a:'Yes — your AI agent runs across Messenger, WhatsApp, and Instagram simultaneously. All three platforms are covered from a single setup. You never have to choose.'},
+  {q:'Will it sound like a robot?', a:"No. Our AI is trained specifically to match your brand tone and sound like a real human. It uses natural language, casual expressions, and realistic typing delays. Most customers never realize they're talking to an AI."},
+  {q:'How fast does it reply to messages?', a:'Under 3 seconds, on average. The AI monitors your inboxes in real time and replies almost instantly — significantly faster than any human team could manage, at any hour of the day.'},
+  {q:'Can it actually close sales, or just answer questions?', a:"It's built to close. The AI is scripted with expert sales frameworks — it handles objections, builds urgency, addresses concerns, and guides prospects toward purchasing. It's not a support bot. It's a sales rep."},
+  {q:'What happens after I buy? How do I get started?', a:"After purchase, you'll receive an onboarding email within 24 hours. Our team will schedule a setup call, gather your business info and tone guidelines, build your custom AI agent, and connect all your platforms. Most clients are fully live within 48 hours of purchase."}
+];
+
+const CONVERSATIONS = [
+  {customer:"Hi, do you still have spots available?", ai:"Hey! Yes, we still have a few spots open this week. What service were you interested in? I'd love to get you set up today 😊"},
+  {customer:"How much does it cost?", ai:"Great question! We offer a one-time lifetime deal at $555 — no monthly fees, ever. Most clients recoup that in the first week alone. Want me to walk you through what's included?"},
+  {customer:"Does it really work on WhatsApp?", ai:"Absolutely — WhatsApp, Instagram, and Messenger, all covered. Your AI agent goes live across all three platforms instantly. Ready to get started?"},
+  {customer:"I need to think about it...", ai:"Totally fair! Just so you know — we only have 12 spots at this price before it goes up to $997. I can hold your spot for 24 hours if you'd like. No pressure at all!"}
+];
+
+const PLATFORM_CONFIG = {
+  messenger: {label:'Messenger', headerBg:'linear-gradient(135deg, #0084FF 0%, #8B5CF6 100%)', aiAvatarBg:'linear-gradient(135deg, #0084FF, #8B5CF6)', aiBubbleBg:'linear-gradient(135deg, #0084FF, #6B46C1)', aiBubbleText:'#fff', customerBubbleBg:'rgba(255,255,255,0.08)', customerBubbleText:'#fff', statusBar:'#1a1a2e', chatBg:'#0f0f1a', inputBg:'#16162a', name:'NexaBot Sales', status:'Active now'},
+  whatsapp: {label:'WhatsApp', headerBg:'#075E54', aiAvatarBg:'linear-gradient(135deg, #25D366, #128C7E)', aiBubbleBg:'#025144', aiBubbleText:'#E9FEEA', customerBubbleBg:'#1F2C34', customerBubbleText:'#E9FEEA', statusBar:'#075E54', chatBg:'#0D1418', inputBg:'#1F2C34', name:'NexaBot AI Agent', status:'online'},
+  instagram: {label:'Instagram', headerBg:'linear-gradient(135deg, #833AB4 0%, #E1306C 50%, #F77737 100%)', aiAvatarBg:'linear-gradient(135deg, #833AB4, #E1306C)', aiBubbleBg:'linear-gradient(135deg, #833AB4, #C13584)', aiBubbleText:'#fff', customerBubbleBg:'rgba(255,255,255,0.08)', customerBubbleText:'#fff', statusBar:'#1a0f1e', chatBg:'#1a0f1e', inputBg:'#1a0f1e', name:'NexaBot AI', status:'Active'}
+};
+
+/* ---------- Navbar ---------- */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY > 40;
+  navbar.style.background = scrolled ? 'rgba(5,5,10,0.9)' : 'rgba(5,5,10,0.6)';
+  navbar.style.backdropFilter = scrolled ? 'blur(24px)' : 'blur(12px)';
+  navbar.style.borderBottom = scrolled ? '1px solid rgba(139,92,246,0.2)' : '1px solid rgba(139,92,246,0.08)';
+  navbar.style.boxShadow = scrolled ? '0 4px 40px rgba(139,92,246,0.15)' : 'none';
+}, {passive:true});
+
+const mobileToggle = document.getElementById('mobile-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+let mobileOpen = false;
+function setMobileIcon(open){
+  mobileToggle.innerHTML = iconSVG(open ? 'x' : 'menu', {size:22, color:'currentColor'});
+}
+mobileToggle.addEventListener('click', () => {
+  mobileOpen = !mobileOpen;
+  mobileMenu.classList.toggle('hidden', !mobileOpen);
+  mobileMenu.classList.toggle('flex', mobileOpen);
+  setMobileIcon(mobileOpen);
+});
+
+document.querySelectorAll('.nav-scroll').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = document.querySelector(btn.dataset.target);
+    if (target) target.scrollIntoView({behavior:'smooth'});
+    if (mobileOpen) { mobileOpen = false; mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('flex'); setMobileIcon(false); }
+  });
+});
+
+document.querySelectorAll('.footer-link').forEach(el => {
+  el.addEventListener('mouseenter', () => el.style.color = 'rgba(255,255,255,0.9)');
+  el.addEventListener('mouseleave', () => el.style.color = 'rgba(255,255,255,0.45)');
+});
+
+/* ---------- Hero counter ---------- */
+setTimeout(() => {
+  const el = document.getElementById('hero-counter');
+  const end = 500, duration = 2500;
+  let start = null;
+  function step(ts){
+    if (!start) start = ts;
+    const progress = Math.min((ts - start)/duration, 1);
+    el.textContent = Math.floor(progress * end) + '+';
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}, 800);
+
+/* ---------- Scroll reveal ---------- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.15, rootMargin:'-40px'});
+document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
+
+/* ---------- Build Features Grid ---------- */
+const featuresGrid = document.getElementById('features-grid');
+FEATURES.forEach((f,i) => {
+  const card = document.createElement('div');
+  card.className = 'reveal glass-card rounded-2xl p-7 flex flex-col gap-5 group transition-all duration-300 hover:scale-[1.02]';
+  card.style.transitionDelay = (i*80)+'ms';
+  card.style.boxShadow = `0 0 40px ${f.glow}`;
+  card.style.borderColor = `${f.color}30`;
+  card.innerHTML = `
+    <div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background:${f.glow}; border:1px solid ${f.color}40;">
+      ${iconSVG(f.icon, {size:20, color:f.color})}
+    </div>
+    <div>
+      <h3 class="text-base font-bold mb-2" style="color:rgba(255,255,255,0.9);">${f.title}</h3>
+      <p class="text-sm leading-relaxed" style="color:rgba(255,255,255,0.45);">${f.desc}</p>
+    </div>
+    <div class="feature-line mt-auto" style="background:linear-gradient(90deg, ${f.color}, transparent);"></div>
+  `;
+  featuresGrid.appendChild(card);
+  revealObserver.observe(card);
+});
+
+/* ---------- Build Stats Grid ---------- */
+const statsGrid = document.getElementById('stats-grid');
+STATS.forEach((s,i) => {
+  const card = document.createElement('div');
+  card.className = 'reveal-scale glass-card rounded-2xl p-8 flex flex-col gap-3 text-center';
+  card.style.transitionDelay = (i*100)+'ms';
+  card.style.boxShadow = `0 0 40px ${s.color}15`;
+  card.style.borderColor = `${s.color}25`;
+  card.innerHTML = `
+    <span class="stat-number text-5xl lg:text-6xl font-black tracking-tight" style="font-family:'Space Mono',monospace; color:${s.color};">${s.prefix}0${s.suffix}</span>
+    <div>
+      <div class="text-sm font-semibold mb-1" style="color:rgba(255,255,255,0.8);">${s.label}</div>
+      <div class="text-xs" style="color:rgba(255,255,255,0.35);">${s.sub}</div>
+    </div>
+  `;
+  statsGrid.appendChild(card);
+  revealObserver.observe(card);
+
+  const numberEl = card.querySelector('.stat-number');
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        let start = null; const duration = 2200;
+        function step(ts){
+          if(!start) start = ts;
+          const progress = Math.min((ts-start)/duration,1);
+          const eased = 1 - Math.pow(1-progress,3);
+          numberEl.textContent = s.prefix + Math.floor(eased*s.value) + s.suffix;
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        statObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.3, rootMargin:'-100px'});
+  statObserver.observe(card);
+});
+
+/* ---------- Build Testimonials ---------- */
+const testimonialsGrid = document.getElementById('testimonials-grid');
+TESTIMONIALS.forEach((t,i) => {
+  const card = document.createElement('div');
+  card.className = 'reveal glass-card rounded-2xl p-8 flex flex-col gap-6 group transition-all duration-300 hover:scale-[1.02]';
+  card.style.transitionDelay = (i*120)+'ms';
+  card.style.boxShadow = `0 0 40px ${t.color}12`;
+  card.style.borderColor = `${t.color}20`;
+  const stars = Array.from({length:5}).map(()=>iconSVG('star', {size:14, color:'#FBBF24', filled:true})).join('');
+  card.innerHTML = `
+    <div class="flex gap-1">${stars}</div>
+    <p class="text-sm leading-relaxed flex-1" style="color:rgba(255,255,255,0.7);">"${t.quote}"</p>
+    <div class="flex items-center gap-3 pt-2 border-t" style="border-color:rgba(255,255,255,0.06);">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0" style="background:linear-gradient(135deg, ${t.color}, ${t.color}80);">${t.initials}</div>
+      <div>
+        <div class="text-sm font-semibold" style="color:rgba(255,255,255,0.9);">${t.name}</div>
+        <div class="text-xs" style="color:rgba(255,255,255,0.4);">${t.biz}</div>
+      </div>
+    </div>
+  `;
+  testimonialsGrid.appendChild(card);
+  revealObserver.observe(card);
+});
+
+/* ---------- Build FAQ Accordion ---------- */
+const faqList = document.getElementById('faq-list');
+FAQS.forEach((f,i) => {
+  const item = document.createElement('div');
+  item.className = 'glass-card rounded-xl overflow-hidden';
+  item.style.border = '1px solid rgba(139,92,246,0.15)';
+  item.style.background = 'rgba(255,255,255,0.03)';
+  item.innerHTML = `
+    <button class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left text-sm font-semibold transition-colors cursor-pointer" style="color:rgba(255,255,255,0.85);">
+      <span>${f.q}</span>
+      <span class="faq-chevron flex-shrink-0 transition-transform duration-300">${iconSVG('chevron-down', {size:18, color:'rgba(255,255,255,0.5)'})}</span>
+    </button>
+    <div class="faq-panel" style="max-height:0; overflow:hidden; transition:max-height .35s ease;">
+      <div class="px-6 pb-5 text-sm leading-relaxed" style="color:rgba(255,255,255,0.5);">${f.a}</div>
+    </div>
+  `;
+  faqList.appendChild(item);
+});
+
+document.querySelectorAll('.faq-trigger').forEach(trigger => {
+  trigger.addEventListener('click', () => {
+    const panel = trigger.nextElementSibling;
+    const chevron = trigger.querySelector('.faq-chevron');
+    const isOpen = panel.style.maxHeight && panel.style.maxHeight !== '0px';
+
+    document.querySelectorAll('.faq-panel').forEach(p => { p.style.maxHeight = '0px'; });
+    document.querySelectorAll('.faq-chevron').forEach(c => { c.style.transform = 'rotate(0deg)'; });
+
+    if (!isOpen) {
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+      chevron.style.transform = 'rotate(180deg)';
+    }
+  });
+});
+
+/* ---------- Pricing CTA ---------- */
+document.getElementById('pricing-cta').addEventListener('click', () => {
+  alert('Redirect to checkout — wire up your payment link here');
+});
+
+/* ---------- Chat Demo (reusable, two instances) ---------- */
+function buildChatDemoDOM(container){
+  container.innerHTML = `
+    <div class="flex flex-col items-center gap-4">
+      <div class="tabs flex gap-1 p-1 rounded-full" style="background:rgba(255,255,255,0.05); border:1px solid rgba(139,92,246,0.2);">
+        <button data-platform="messenger" class="tab-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer capitalize">Messenger</button>
+        <button data-platform="whatsapp" class="tab-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer capitalize">WhatsApp</button>
+        <button data-platform="instagram" class="tab-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer capitalize">Instagram</button>
+      </div>
+
+      <div class="phone-float relative" style="filter:drop-shadow(0 0 40px rgba(139,92,246,0.3));">
+        <div class="relative w-[300px] rounded-[44px] overflow-hidden" style="background:#0A0A12; border:2px solid rgba(139,92,246,0.4); box-shadow:0 0 0 1px rgba(255,255,255,0.06), inset 0 0 0 1px rgba(255,255,255,0.04);">
+          <div class="status-bar flex items-center justify-center py-2">
+            <div class="w-24 h-5 rounded-full" style="background:#000; opacity:.7;"></div>
+          </div>
+          <div class="app-header px-4 py-3 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background:rgba(255,255,255,0.2);">N</div>
+            <div class="flex-1 min-w-0">
+              <div class="app-name text-white text-sm font-semibold truncate"></div>
+              <div class="app-status text-white/70 text-xs"></div>
+            </div>
+            <div class="flex gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-white/60"></div>
+              <div class="w-1.5 h-1.5 rounded-full bg-white/60"></div>
+              <div class="w-1.5 h-1.5 rounded-full bg-white/60"></div>
+            </div>
+          </div>
+          <div class="chat-area px-3 py-4 flex flex-col gap-3 min-h-[300px]"></div>
+          <div class="input-bar px-3 py-3 flex items-center gap-2" style="border-top:1px solid rgba(255,255,255,0.05);">
+            <div class="flex-1 h-8 rounded-full" style="background:rgba(255,255,255,0.07);"></div>
+            <div class="send-btn w-8 h-8 rounded-full flex items-center justify-center">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </div>
+          </div>
+          <div class="flex justify-center py-2" style="background:#0A0A12;">
+            <div class="w-24 h-1 rounded-full bg-white/20"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function initChatDemo(container){
+  buildChatDemoDOM(container);
+  const tabs = container.querySelectorAll('.tab-btn');
+  const statusBar = container.querySelector('.status-bar');
+  const appHeader = container.querySelector('.app-header');
+  const appName = container.querySelector('.app-name');
+  const appStatus = container.querySelector('.app-status');
+  const chatArea = container.querySelector('.chat-area');
+  const inputBar = container.querySelector('.input-bar');
+  const sendBtn = container.querySelector('.send-btn');
+
+  let platform = 'messenger';
+  let convIndex = 0;
+  let timeoutId = null;
+
+  function applyPlatformChrome(){
+    const cfg = PLATFORM_CONFIG[platform];
+    statusBar.style.background = cfg.statusBar;
+    appHeader.style.background = cfg.headerBg;
+    appName.textContent = cfg.name;
+    appStatus.textContent = cfg.status;
+    chatArea.style.background = cfg.chatBg;
+    inputBar.style.background = cfg.inputBg;
+    sendBtn.style.background = cfg.headerBg;
+
+    tabs.forEach(tab => {
+      const p = tab.dataset.platform;
+      if (p === platform) {
+        tab.style.background = cfg.headerBg;
+        tab.style.color = '#fff';
+        tab.style.boxShadow = '0 2px 12px rgba(139,92,246,0.4)';
+      } else {
+        tab.style.background = 'transparent';
+        tab.style.color = 'rgba(255,255,255,0.5)';
+        tab.style.boxShadow = 'none';
+      }
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (tab.dataset.platform === platform) return;
+      platform = tab.dataset.platform;
+      applyPlatformChrome();
+      resetCycle();
+    });
+  });
+
+  function clearTimer(){ if (timeoutId) clearTimeout(timeoutId); }
+
+  function resetCycle(){
+    clearTimer();
+    chatArea.innerHTML = '';
+    timeoutId = setTimeout(showCustomer, 600);
+  }
+
+  function showCustomer(){
+    const cfg = PLATFORM_CONFIG[platform];
+    const conv = CONVERSATIONS[convIndex];
+    chatArea.innerHTML = '';
+    const bubble = document.createElement('div');
+    bubble.className = 'flex items-end gap-2 self-start';
+    bubble.style.maxWidth = '80%';
+    bubble.style.opacity = '0';
+    bubble.style.transform = 'translateX(-20px) scale(.92)';
+    bubble.style.transition = 'opacity .3s ease, transform .3s ease';
+    bubble.innerHTML = `
+      <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0" style="background:rgba(255,255,255,0.15); color:#fff;">U</div>
+      <div class="px-3 py-2 rounded-2xl rounded-bl-sm text-xs leading-relaxed" style="background:${cfg.customerBubbleBg}; color:${cfg.customerBubbleText}; border:1px solid rgba(255,255,255,0.06);">${conv.customer}</div>
+    `;
+    chatArea.appendChild(bubble);
+    requestAnimationFrame(() => { bubble.style.opacity='1'; bubble.style.transform='translateX(0) scale(1)'; });
+    timeoutId = setTimeout(showTyping, 1000);
+  }
+
+  function showTyping(){
+    const cfg = PLATFORM_CONFIG[platform];
+    const typing = document.createElement('div');
+    typing.className = 'typing-indicator flex items-end gap-2 self-end';
+    typing.style.maxWidth = '80%';
+    typing.style.opacity = '0';
+    typing.style.transform = 'translateX(20px) scale(.92)';
+    typing.style.transition = 'opacity .3s ease, transform .3s ease';
+    typing.innerHTML = `
+      <div class="px-4 py-3 rounded-2xl rounded-br-sm flex gap-1.5 items-center" style="background:${cfg.aiBubbleBg}; border:1px solid rgba(255,255,255,0.1);">
+        <div class="typing-dot w-1.5 h-1.5 rounded-full bg-white/70"></div>
+        <div class="typing-dot w-1.5 h-1.5 rounded-full bg-white/70"></div>
+        <div class="typing-dot w-1.5 h-1.5 rounded-full bg-white/70"></div>
+      </div>
+      <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0" style="background:${cfg.aiAvatarBg}; color:#fff;">AI</div>
+    `;
+    chatArea.appendChild(typing);
+    requestAnimationFrame(() => { typing.style.opacity='1'; typing.style.transform='translateX(0) scale(1)'; });
+    timeoutId = setTimeout(() => { typing.remove(); showAI(); }, 1600);
+  }
+
+  function showAI(){
+    const cfg = PLATFORM_CONFIG[platform];
+    const conv = CONVERSATIONS[convIndex];
+    const aiRow = document.createElement('div');
+    aiRow.className = 'flex items-end gap-2 self-end';
+    aiRow.style.maxWidth = '85%';
+    aiRow.style.opacity = '0';
+    aiRow.style.transform = 'translateX(20px) scale(.92)';
+    aiRow.style.transition = 'opacity .3s ease, transform .3s ease';
+    aiRow.innerHTML = `
+      <div class="ai-text px-3 py-2 rounded-2xl rounded-br-sm text-xs leading-relaxed" style="background:${cfg.aiBubbleBg}; color:${cfg.aiBubbleText}; border:1px solid rgba(255,255,255,0.1);"><span class="ai-typed"></span><span class="inline-block w-0.5 h-3 bg-white/70 ml-0.5 blink-cursor"></span></div>
+      <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0" style="background:${cfg.aiAvatarBg}; color:#fff;">AI</div>
+    `;
+    chatArea.appendChild(aiRow);
+    requestAnimationFrame(() => { aiRow.style.opacity='1'; aiRow.style.transform='translateX(0) scale(1)'; });
+
+    const typedEl = aiRow.querySelector('.ai-typed');
+    const text = conv.ai;
+    let i = 0;
+    function typeNext(){
+      if (i < text.length){
+        typedEl.textContent = text.slice(0, i+1);
+        i++;
+        timeoutId = setTimeout(typeNext, 22);
+      } else {
+        timeoutId = setTimeout(nextConversation, 2400);
+      }
+    }
+    timeoutId = setTimeout(typeNext, 100);
+  }
+
+  function nextConversation(){
+    convIndex = (convIndex + 1) % CONVERSATIONS.length;
+    timeoutId = setTimeout(() => { chatArea.innerHTML=''; timeoutId = setTimeout(showCustomer, 600); }, 1200);
+  }
+
+  applyPlatformChrome();
+  resetCycle();
+}
+
+document.querySelectorAll('.chat-demo').forEach(el => initChatDemo(el));
+</script>
+<!-- chatbot -->
+ <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: "https://prime000.app.n8n.cloud/webhook/373b5451-032d-4b7c-a958-4ac36751115e/chat"
+	});
+</script>
+</body>
+</html>
